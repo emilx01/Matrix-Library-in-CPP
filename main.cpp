@@ -2,12 +2,31 @@
 #include "matrix_lib.hpp"
 
 int main() {
-    Matrix m(3, 4);
-    m.table[1][2] = 88;
-    for (int r = 0; r < m.rows; r++) {
-    for (int c = 0; c < m.cols; c++) {
-        std::cout << m.table[r][c] << ' ';
+    Matrix m(2, 3);
+
+    m.at(0, 0) = 1;
+    m.at(0, 1) = 2;
+    m.at(0, 2) = 3;
+
+    m.at(1, 0) = 4;
+    m.at(1, 1) = 5;
+    m.at(1, 2) = 6;
+
+    Vector v;
+
+    v.pushback(10);
+    v.pushback(20);
+    v.pushback(30);
+
+    Vector result = m.multiply(v);
+
+    std::cout << "Result: ";
+
+    for (int i = 0; i < result.get_size(); i++) {
+        std::cout << result.at(i) << ' ';
     }
+
     std::cout << '\n';
-}
+
+    return 0;
 }
