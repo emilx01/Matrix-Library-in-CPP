@@ -6,7 +6,7 @@ class Matrix {
 private:
     int rows;
     int cols;
-    int* data;
+    int* elements;
 
 public:
     Matrix(int rows, int cols);
@@ -19,19 +19,24 @@ public:
     int get_cols() const { return cols; }
 
     Vector multiply(const Vector& vec) const;
+    Vector multiply_gpu(const Vector& vec) const;
 
     int& at(int r, int c) {
-       return data[r * cols + c];
+       return elements[r * cols + c];
     }
 
     const int& at(int r, int c) const {
-        return data[r * cols + c];
+        return elements[r * cols + c];
+    }
+
+    const int* data() const {
+        return elements;
     }
 };
 
 class Vector {
 private:
-    int* data;
+    int* elements;
     int size;
     int capacity;
 
@@ -48,11 +53,15 @@ public:
     Vector& operator=(const Vector&) = delete;
 
     int& at(int index) {
-        return data[index];
+        return elements[index];
     }
 
     const int& at(int index) const {
-        return data[index];
+        return elements[index];
+    }
+
+    const int* data() const {
+        return elements;
     }
 
     int get_size() const { return size; }
